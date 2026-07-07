@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DJyay</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="start-overlay" class="start-overlay hidden">
+      <div class="start-card">
+        <h2>DJyay</h2>
+        <p id="start-status">Preparing your set…</p>
+        <label class="toggle-row start-test-toggle">
+          <input type="checkbox" id="test-mode-start" />
+          <span>Test mode</span>
+          <span class="hint">Jump to crossfade points — enable before starting</span>
+        </label>
+        <button id="btn-start" class="btn primary" disabled>Start DJ Set</button>
+        <p class="start-hint">One tap — then sit back</p>
+      </div>
+    </div>
+
+    <div id="app">
+      <header>
+        <h1>DJyay</h1>
+        <p class="subtitle">Autonomous house music DJ</p>
+      </header>
+
+      <section class="now-playing">
+        <div class="track-info">
+          <span class="label">Now Playing</span>
+          <h2 id="now-playing-title">—</h2>
+          <div class="meta" id="now-playing-meta"></div>
+        </div>
+        <div class="track-info">
+          <span class="label">Up Next</span>
+          <h2 id="up-next-title">—</h2>
+          <div class="meta" id="up-next-meta"></div>
+        </div>
+      </section>
+
+      <section class="status">
+        <div class="status-item">
+          <span class="label">Position</span>
+          <span id="status-position">0:00</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Next mix in</span>
+          <span id="status-crossfade">—</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Status</span>
+          <span id="status-state">idle</span>
+        </div>
+        <div class="status-item bpm-gap hidden" id="bpm-gap-panel">
+          <span class="label">BPM gap</span>
+          <span id="status-bpm-gap">—</span>
+        </div>
+      </section>
+
+      <section class="test-panel">
+        <h3>Testing</h3>
+        <p class="test-note">Dev tools — playback position only; mix logic unchanged.</p>
+        <div class="test-controls">
+          <label class="toggle-row">
+            <input type="checkbox" id="test-mode" />
+            <span>Test mode</span>
+            <span class="hint">Start each track near its crossfade point</span>
+          </label>
+          <label class="lead-in-row" for="test-lead-in">
+            Pre-crossfade lead-in
+            <span id="test-lead-in-value">5</span>s
+          </label>
+          <input
+            type="range"
+            id="test-lead-in"
+            min="1"
+            max="15"
+            step="1"
+            value="5"
+          />
+          <button id="btn-skip-transition" class="btn" disabled>
+            Skip to next transition
+          </button>
+        </div>
+      </section>
+
+      <section class="queue">
+        <h3>Set Order</h3>
+        <ol id="queue-list"></ol>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

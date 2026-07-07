@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Cached audio and generated data
+audio/
+data/tracks.json
+data/queue.json
+
+# Build output
+dist/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Secrets and local env (never commit these)
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# OS / editor
+.DS_Store
+*.swp
+.vite/
